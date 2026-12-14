@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ASCII Canvas — Wave Field Demo</title>
+<style>:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#080b12;color:#e6edf3}body{max-width:1100px;margin:0 auto;padding:32px 20px}h1{letter-spacing:-.04em;margin-bottom:8px}p{color:#9aa8bb}#output{display:block;max-width:100%;height:auto;border:1px solid #263248;border-radius:12px;background:#05070a}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0}button,input{font:inherit}button{border:1px solid #385073;border-radius:8px;background:#132039;color:#fff;padding:9px 14px;cursor:pointer}button:hover{background:#1b2d4e}label{display:flex;align-items:center;gap:8px;color:#b8c4d6}#source{display:none}</style></head>
+<body><h1>ASCII Canvas</h1><p>A deterministic wave field rendered from a Canvas source. No libraries, remote fonts, or media requests.</p><canvas id="source" width="720" height="480" aria-hidden="true"></canvas><canvas id="output" aria-label="Animated blue and amber wave field converted to ASCII"></canvas><div class="controls"><button id="toggle" type="button">Pause</button><label>Density <input id="density" type="range" min="48" max="160" value="96"></label><label><input id="color" type="checkbox" checked> Colour</label><button id="export" type="button">Export current frame</button></div><p>Tip: enable reduced motion to render a still frame automatically.</p>
+<script type="module">
+import { AsciiCanvasRenderer } from "./ascii-canvas.js";
+const source=document.querySelector("#source"),brush=source.getContext("2d"),output=document.querySelector("#output");
+const toggle=document.querySelector("#toggle"),density=document.querySelector("#density"),color=document.querySelector("#color"),exporter=document.querySelector("#export");
+const renderer=new AsciiCanvasRenderer(output,{columns:Number(density.value)});
+const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let playing=!reducedMotion,start=performance.now(),lastFrame=0;renderer.setSource(source);
+function drawSource(now){
+ const t=(now-start)/1000,{width:w,height:h}=source,gradient=brush.createLinearGradient(0,0,w,h);
+ gradient.addColorStop(0,"#07101f");gradient.addColorStop(1,"#101827");brush.fillStyle=gradient;brush.fillRect(0,0,w,h);
+ for(let band=0;band<9;band+=1){brush.beginPath();for(let x=0;x<=w;x+=4){const y=h*.5+Math.sin(x*.013+t*.8+band*.48)*(28+band*8)+(band-4)*28;if(x===0)brush.moveTo(x,y);else brush.lineTo(x,y)}brush.strokeStyle=band%2?`rgb(255 ${150+band*7} 85)`:`rgb(65 ${155+band*8} 255)`;brush.lineWidth=10+band*1.5;brush.stroke()}
+ const x=w*.5+Math.cos(t*.35)*w*.24,y=h*.48+Math.sin(t*.5)*h*.16,orb=brush.createRadialGradient(x,y,2,x,y,62);
+ orb.addColorStop(0,"#fff8d0");orb.addColorStop(.3,"#ffb55f");orb.addColorStop(1,"rgba(255,90,60,0)");brush.fillStyle=orb;brush.fillRect(x-65,y-65,130,130);
+}
+function animate(now){if(playing&&!document.hidden&&now-lastFrame>=1000/renderer.options.maxFPS){drawSource(now);renderer.render(source);lastFrame=now}requestAnimationFrame(animate)}
+drawSource(start);renderer.render(source);toggle.textContent=playing?"Pause":"Play";requestAnimationFrame(animate);
+toggle.addEventListener("click",()=>{playing=!playing;toggle.textContent=playing?"Pause":"Play"});
+density.addEventListener("input",()=>{renderer.options.columns=Number(density.value);renderer.previous=null;renderer.render(source)});
+color.addEventListener("change",()=>{renderer.options.colored=color.checked;renderer.render(source)});
+exporter.addEventListener("click",()=>renderer.downloadText("wave-field.txt"));
+</script></body></html>
