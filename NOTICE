@@ -1,0 +1,9 @@
+Render ASCII Canvas is an independent implementation by sushuqiong.
+
+Conceptual influences and comparison references:
+- viviannnl/ascii-render, https://github.com/viviannnl/ascii-render (reviewed at commit 0d7955185c709df3ba563a14105152d182bfd3a3; no licence file was present in the repository root)
+- Alex Harri, "ASCII characters are not pixels", https://alexharri.com/blog/ascii-rendering
+- humanbydefinition/p5.asciify, https://github.com/humanbydefinition/p5.asciify (MIT)
+- humanbydefinition/textmode.js, https://github.com/humanbydefinition/textmode.js
+
+No code, text, demo artwork, tests, or image assets were copied from viviannnl/ascii-render. Sobel filtering, perceptual luminance, monospace density ramps, and temporal blending are established techniques; this project's implementation, API, documentation, demo, and tests were written independently.
