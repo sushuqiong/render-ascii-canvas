@@ -1,0 +1,5 @@
+[
+  {"prompt":"Add a coloured ASCII mode to my existing Three.js product viewer and keep the normal view available.","checks":["Uses the existing Three.js canvas as input","Does not replace camera or controls","Provides a normal/ASCII view switch","Renders immediately after the source scene","Tests both views"]},
+  {"prompt":"Turn this webcam preview into ASCII, but do not record anything and minimise unnecessary motion.","checks":["Requests camera only after explanation and user action","Stops all media tracks on teardown","Honours reduced motion","Handles denied permission","Does not upload or persist frames"]},
+  {"prompt":"My animated ASCII canvas flickers and I need to copy individual frames into a document.","checks":["Captures a fixed baseline","Tunes stability without hiding real motion","Provides newline-delimited text export","Adds or runs core tests","Checks export dimensions"]}
+]
