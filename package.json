@@ -1,0 +1,7 @@
+{
+  "name":"render-ascii-canvas",
+  "version":"1.0.0",
+  "private":true,
+  "type":"module",
+  "scripts":{"test":"node --test tests/ascii-core.test.mjs","check":"node --check skills/render-ascii-canvas/assets/ascii-canvas.js"}
+}
