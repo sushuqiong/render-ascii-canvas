@@ -1,3 +1,13 @@
+<div align="center">
+
+**Skill Atelier · 13 public Agent Skills**
+
+[中英文首发 / Bilingual Launch](https://sushuqiong.github.io/agent-skills-showcase/launch-2026-12.html) · [完整作品集 / Explore the Collection](https://sushuqiong.github.io/agent-skills-showcase/)
+
+</div>
+
+---
+
 # Render ASCII Canvas
 
 An independent Agent Skill and dependency-free browser engine for turning **images, videos, webcams, 2D canvases, and Three.js scenes** into live coloured ASCII.
